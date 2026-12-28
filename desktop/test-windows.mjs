@@ -34,6 +34,7 @@ const srv = http.createServer((q, s) => {
   hits.push(n);
   const b = n === 'setup.exe' ? setup : extra.get(n);
   if (!b) { s.writeHead(404); return s.end(); }
+  if (n === 'setup.exe') feed = real;
   s.end(b);
 });
 await new Promise(r => srv.listen(8099, '127.0.0.1', r));
@@ -110,9 +111,9 @@ const stamp = fs.statSync(path.join(DIR, 'Uninstall.exe')).mtimeMs;
 feed = { ...next(NEXT2), runtime: 2, setup: { url: 'setup.exe', sha: sha(setup), size: setup.length } };
 open();
 await until('reinstalled', () => fs.statSync(path.join(DIR, 'Uninstall.exe')).mtimeMs > stamp, 150);
+await sleep(4000);
 await until('running again', () => alive('VailerFootball.exe'));
-feed = real;
-await sleep(5000);
+await sleep(4000);
 execFileSync('taskkill', ['/F', '/IM', 'VailerFootball.exe']);
 await until('closed', () => !alive('VailerFootball.exe'));
 

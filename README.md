@@ -16,6 +16,6 @@
 
 ---
 
-למי שעובד על הקוד: `game/` המשחק, `desktop/` ההתקנה והבנייה. מעלים את `version` ב־`game/package.json` ודוחפים ל־`main`: הגרסה נבנית, נבדקת על Windows ומתפרסמת. אם מחליפים Electron ב־`desktop/deps.json`, מעלים גם את המספר ב־`desktop/runtime.json`.
+למי שעובד על הקוד: `game/` המשחק, `desktop/` ההתקנה והבנייה. מעלים את `version` ב־`game/package.json` ודוחפים ל־`main`: הגרסה נבנית ונבדקת על Windows. כדי לפרסם מפעילים ידנית את release עם publish. אם מחליפים Electron ב־`desktop/deps.json`, מעלים גם את המספר ב־`desktop/runtime.json`.
 
 </div>

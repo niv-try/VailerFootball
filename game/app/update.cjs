@@ -141,10 +141,14 @@ async function run({ root, data, runtime = null, progress = () => {}, log = () =
     if (!newer(m.v, cur) || state().bad === m.v) return null;
     if (runtime !== null && m.runtime > runtime) {
       if (!m.setup || !/^[0-9a-f]{64}$/.test(m.setup.sha)) return null;
+      // מתקין שרץ פעמיים ולא החליף את המנוע לא ירוץ שוב, כדי שהמשחק תמיד ייפתח
+      const was = state().setup, n = was?.v === m.v ? was.n : 0;
+      if (n >= 2) return null;
       const exe = path.join(HOME, `setup-${m.v}.exe`);
       let done = 0;
       if (!fs.existsSync(exe) || await sha(exe) !== m.setup.sha) await download(m.setup, exe, n => progress((done += n) / m.setup.size, m.setup.size));
       backup(data, cur);
+      setState({ setup: { v: m.v, n: n + 1 } });
       return { setup: exe };
     }
     const apply = async p => {

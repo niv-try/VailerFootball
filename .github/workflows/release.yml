@@ -1,9 +1,14 @@
-# כל שינוי ב־main נבנה ונבדק על Windows. אם מספר הגרסה ב־game/package.json חדש, הוא גם מתפרסם, והמשחק מתעדכן לבד אצל כולם.
+# כל שינוי ב־main נבנה ונבדק על Windows. פרסום קורה רק בהפעלה ידנית עם publish, ואז המשחק מתעדכן לבד אצל כולם.
 name: release
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: לפרסם את הגרסה לכולם
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: release
@@ -60,7 +65,7 @@ jobs:
         with: { name: shots, path: shots, if-no-files-found: ignore }
   publish:
     needs: [build, windows]
-    if: needs.build.outputs.fresh == 'true' && github.ref == 'refs/heads/main'
+    if: inputs.publish && needs.build.outputs.fresh == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write

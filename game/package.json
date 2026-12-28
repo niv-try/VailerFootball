@@ -1,6 +1,6 @@
 {
  "name": "vailerfootball",
- "version": "6.6.0",
+ "version": "6.5.1",
  "main": "app/main.cjs",
  "private": true,
  "type": "module",
