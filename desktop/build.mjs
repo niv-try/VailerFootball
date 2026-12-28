@@ -39,6 +39,8 @@ const game = path.join(DIST, 'game');
 for (const d of ['app', 'data', 'public', 'server', 'package.json', 'node_modules/ws']) fs.cpSync(path.join(GAME, d), path.join(game, d), { recursive: true });
 fs.mkdirSync(path.join(game, 'bin'));
 fs.copyFileSync(cloudflared, path.join(game, 'bin', 'cloudflared.exe'));
+// תצוגת Unreal, כשתהיה: zip שנרשם ב־deps.json בשם unreal. נכנסת לתוכנה המלאה בלבד
+if (deps.unreal) run('unzip', ['-q', await dep('unreal'), '-d', path.join(game, 'unreal')]);
 const files = {}, known = new Map(Object.values(prev?.files || {}).map(f => [f.sha, f.url]));
 let fresh = 0, bytes = 0;
 for (const p of fs.readdirSync(game, { recursive: true }).map(p => p.replaceAll('\\', '/')).sort()) {
@@ -50,7 +52,7 @@ for (const p of fs.readdirSync(game, { recursive: true }).map(p => p.replaceAll(
     known.set(h, `${BASE}/files-${V}/${h}`);
     fresh++; bytes += b.length;
   }
-  files[p] = { sha: h, size: b.length, url: known.get(h) };
+  files[p] = { sha: h, size: b.length, url: known.get(h), ...(p.startsWith('unreal/') && { full: true }) };
 }
 fs.writeFileSync(path.join(game, 'files.json'), JSON.stringify(Object.fromEntries(Object.entries(files).map(([p, f]) => [p, f.sha]))));
 
@@ -85,7 +87,8 @@ const light = path.join(DIST, 'light', 'VailerFootball'), play = path.join(light
 fs.cpSync(path.join(HERE, 'light'), play, { recursive: true });
 fs.copyFileSync(path.join(HERE, 'pick.cjs'), path.join(play, 'pick.cjs'));
 fs.copyFileSync(ico, path.join(play, 'icon.ico'));
-fs.cpSync(game, path.join(play, 'game'), { recursive: true });
+fs.cpSync(game, path.join(play, 'game'), { recursive: true, filter: f => f !== path.join(game, 'unreal') });
+fs.writeFileSync(path.join(play, 'game', 'files.json'), JSON.stringify(Object.fromEntries(Object.entries(files).filter(([, f]) => !f.full).map(([p, f]) => [p, f.sha]))));
 run('unzip', ['-q', '-j', node, '*/node.exe', '-d', light]);
 run('zip', ['-q', '-r', '-9', path.join(DIST, 'VailerFootball-Light.zip'), 'VailerFootball'], { cwd: path.join(DIST, 'light') });
 

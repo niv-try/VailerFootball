@@ -139,6 +139,8 @@ async function run({ root, data, runtime = null, progress = () => {}, log = () =
   try {
     const m = await check();
     if (!newer(m.v, cur) || state().bad === m.v) return null;
+    // הגרסה הקלה לא מקבלת חלקים שדורשים קובץ הפעלה לא חתום, כמו תצוגת Unreal
+    if (runtime === null) m.files = Object.fromEntries(Object.entries(m.files).filter(([, f]) => !f.full));
     if (runtime !== null && m.runtime > runtime) {
       if (!m.setup || !/^[0-9a-f]{64}$/.test(m.setup.sha)) return null;
       // מתקין שרץ פעמיים ולא החליף את המנוע לא ירוץ שוב, כדי שהמשחק תמיד ייפתח
