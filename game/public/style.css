@@ -150,3 +150,6 @@ img.crest{object-fit:contain}
 .fe{display:inline-flex;align-items:center;gap:7px;direction:rtl}.fe .en{width:58px;flex:none}.fe .num{font-size:13.5px;min-width:36px}.tk .fe{display:flex;justify-content:center;gap:4px;width:max-content;margin:2px auto 0;background:#0f1318;border-radius:3px;padding:2px 5px}.tk .fe .en{width:44px;height:6px;background:#ffffff38}.tk .fe .num{font-size:11px;line-height:1;min-width:0;color:#fff}.tk .rl{margin-top:0;line-height:1.25}
 @media(max-width:820px){.sr{grid-template-columns:62px 34px minmax(0,1fr) auto auto;gap:7px;padding:5px 8px}.sr .fe .en{width:34px}}
 .tk{--ok:#46d97b;--wn:#ffc53d;--bad:#ff6a5c}
+
+/* Unreal מצייר מאחורי החלון: הרקע שקוף, והקנבס נשאר רק בשביל העכבר */
+html:has(body.ue),body.ue,body.ue .mt{background:transparent!important}body.ue #app{visibility:hidden}body.ue .cv canvas{opacity:0}
