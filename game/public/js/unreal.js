@@ -21,12 +21,13 @@ class Link{
  // נקרא במקום הציור הרגיל. מחזיר true כשאין צורך לצייר ב-WebGL
  draw(v){if(!this.use(v)){this.look(v,false);return false}if(!v.uer){this.drawn=false;v.uer=new Scene(v,this)}const r=v.uer;r.frame();if(!this.drawn){this.look(v,false);return false}this.look(v,true);return true}
  room(v){this.look(v,false)}
+ wet(v,on){if(v.uer)this.json({k:'rain',v:on?1:0})}
 }
 export const UE=new Link();
 const F32=a=>a instanceof Float32Array?a:new Float32Array(a),rgb=c=>[c.r,c.g,c.b].map(x=>+x.toFixed(4));
 class Scene{
  constructor(v,l){this.v=v;this.l=l;this.id=1;this.geo=new Map;this.tex=new Map;this.mat=new Map;this.obj=new Map;this.chr=new Map;this.nt=0;this.n=0;this.buf=new ArrayBuffer(1<<17);const mi=v.mi;
-  l.json({k:'begin',q:l.q,night:!!mi.night,sun:v.so,floods:v.fl.map(f=>f[1]),grass:mi.night?['#5f8a4b','#456b39']:['#618440','#456c32'],w:105,h:68,cap:mi.cap||30000});
+  l.json({k:'begin',q:l.q,night:!!mi.night,rain:mi.rain?1:0,sun:v.so,floods:v.fl.map(f=>f[1]),grass:mi.night?['#5f8a4b','#456b39']:['#618440','#456c32'],w:105,h:68,cap:mi.cap||30000});
   this.skip=new Set([v.shell,v.blades,v.blob,v.tf?.p]);v.s.updateMatrixWorld();this.scan();l.json({k:'ready'})}
  gid(g){let i=this.geo.get(g);if(i)return i;this.geo.set(g,i=this.id++);const a=g.attributes,n=a.position.count,ix=g.index?new Uint32Array(g.index.array):Uint32Array.from({length:n},(_,i)=>i);if(!a.normal)g.computeVertexNormals();this.l.json({k:'geo',id:i,n,ni:ix.length,uv:!!a.uv},F32(a.position.array),F32(g.attributes.normal.array),...(a.uv?[F32(a.uv.array)]:[]),ix);return i}
  // תמונות: נשלחות דחוסות, ורק פעם אחת לכל תמונה
