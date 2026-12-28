@@ -4,7 +4,9 @@ import*as T from'../vendor/three.module.js';
 const enc=new TextEncoder(),OP={json:1,frame:2};
 const pack=(o,...bufs)=>{const j=enc.encode(JSON.stringify(o)),pad=(4-(5+j.length)%4)%4,n=5+j.length+pad+bufs.reduce((s,b)=>s+b.byteLength,0),u=new Uint8Array(n);u[0]=OP.json;new DataView(u.buffer).setUint32(1,j.length+pad,true);u.set(j,5);u.fill(32,5+j.length,5+j.length+pad);let p=5+j.length+pad;for(const b of bufs){u.set(new Uint8Array(b.buffer,b.byteOffset,b.byteLength),p);p+=b.byteLength}return u};
 class Link{
- constructor(){this.ws=null;this.up=false;this.stats=null;this.on=localStorage.vfEngine!=='web';this.v=null}
+ constructor(){this.ws=null;this.up=false;this.stats=null;this.on=localStorage.vfEngine!=='web';this.v=null;const q=+(localStorage.vfUq??3);this.q=[0,1,2,3].includes(q)?q:3}
+ // רמת הגרפיקה: 3 הכי יפה, 0 הכי קלה. נשלחת מיד, וגם בתחילת כל משחק
+ level(n){this.q=n;localStorage.vfUq=n;this.json({k:'quality',v:n})}
  get has(){return!!globalThis.vailer?.unreal}
  async open(){if(!this.has||this.ws||this.wait)return;this.wait=1;const r=await globalThis.vailer.unreal('start').catch(()=>null);this.wait=0;const c=r?.ok;if(!c?.port){this.err=r?.err||'';return}
   const w=this.ws=new WebSocket(`ws://127.0.0.1:${c.port}/?t=${c.token}`);w.binaryType='arraybuffer';w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.k==='up'){const was=this.up;this.up=!!m.on;if(this.up&&!was&&this.v)this.v.uer=null;if(!this.up)this.drawn=false}if(m.k==='ready')this.drawn=true;if(m.k==='stats')this.stats=m};w.onclose=()=>{this.ws=null;this.up=this.drawn=false;if(this.v&&!this.dead)setTimeout(()=>this.open(),1500)}}
@@ -24,7 +26,7 @@ export const UE=new Link();
 const F32=a=>a instanceof Float32Array?a:new Float32Array(a),rgb=c=>[c.r,c.g,c.b].map(x=>+x.toFixed(4));
 class Scene{
  constructor(v,l){this.v=v;this.l=l;this.id=1;this.geo=new Map;this.tex=new Map;this.mat=new Map;this.obj=new Map;this.chr=new Map;this.nt=0;this.n=0;this.buf=new ArrayBuffer(1<<17);const mi=v.mi;
-  l.json({k:'begin',night:!!mi.night,sun:v.so,floods:v.fl.map(f=>f[1]),grass:mi.night?['#5f8a4b','#456b39']:['#618440','#456c32'],w:105,h:68,cap:mi.cap||30000});
+  l.json({k:'begin',q:l.q,night:!!mi.night,sun:v.so,floods:v.fl.map(f=>f[1]),grass:mi.night?['#5f8a4b','#456b39']:['#618440','#456c32'],w:105,h:68,cap:mi.cap||30000});
   this.skip=new Set([v.shell,v.blades,v.blob,v.tf?.p]);v.s.updateMatrixWorld();this.scan();l.json({k:'ready'})}
  gid(g){let i=this.geo.get(g);if(i)return i;this.geo.set(g,i=this.id++);const a=g.attributes,n=a.position.count,ix=g.index?new Uint32Array(g.index.array):Uint32Array.from({length:n},(_,i)=>i);if(!a.normal)g.computeVertexNormals();this.l.json({k:'geo',id:i,n,ni:ix.length,uv:!!a.uv},F32(a.position.array),F32(g.attributes.normal.array),...(a.uv?[F32(a.uv.array)]:[]),ix);return i}
  // תמונות: נשלחות דחוסות, ורק פעם אחת לכל תמונה
