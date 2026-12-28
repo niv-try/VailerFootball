@@ -10,6 +10,7 @@ import { createRequire } from 'module';
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(REPO, 'dist'), OUT = path.join(REPO, 'shots');
 const WebSocket = createRequire(path.join(REPO, 'game', 'package.json'))('ws');
+delete process.env.PSModulePath; // אחרת powershell טוען מודולים של pwsh 7
 const { LOCALAPPDATA, APPDATA, USERPROFILE } = process.env;
 const DIR = path.join(LOCALAPPDATA, 'Programs', 'VailerFootball'), EXE = path.join(DIR, 'VailerFootball.exe'), SAVES = path.join(APPDATA, 'vailerfootball', 'saves');
 const sleep = ms => new Promise(r => setTimeout(r, ms)), sha = b => crypto.createHash('sha256').update(b).digest('hex');
@@ -125,7 +126,8 @@ assert.deepEqual(fs.readdirSync(SAVES).sort(), before);
 step('light version');
 await sleep(3000);
 const box = path.join(process.env.RUNNER_TEMP || process.env.TEMP, 'light');
-execFileSync('powershell', ['-NoProfile', '-Command', `Expand-Archive -Force '${path.join(DIST, 'VailerFootball-Light.zip')}' '${box}'`]);
+fs.mkdirSync(box, { recursive: true });
+execFileSync('C:\\Windows\\System32\\tar.exe', ['-xf', path.join(DIST, 'VailerFootball-Light.zip'), '-C', box]);
 const sig = execFileSync('powershell', ['-NoProfile', '-Command', `Get-ChildItem -Recurse '${box}' -Include *.exe,*.dll,*.node | % { $_.Name + ' ' + (Get-AuthenticodeSignature $_.FullName).Status }`], { encoding: 'utf8' }).trim().split(/\r?\n/);
 console.log(sig);
 assert.ok(sig.length >= 2 && sig.every(s => s.endsWith(' Valid')));
