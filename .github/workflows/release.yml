@@ -84,5 +84,5 @@ jobs:
             gh release view "files-$V" >/dev/null 2>&1 || gh release create "files-$V" --target "$GITHUB_SHA" --prerelease --latest=false --title "קבצי עדכון $V" --notes "קבצים למנגנון העדכון. לא מורידים מכאן."
             gh release upload "files-$V" dist/blobs/* --clobber
           fi
-          gh release create "v$V" --target "$GITHUB_SHA" --draft --title "VailerFootball $V" --notes "להורדה: VailerFootball-Setup.exe" dist/VailerFootball-Setup.exe dist/VailerFootball-Light.zip dist/latest.json
+          gh release create "v$V" --target "$GITHUB_SHA" --draft --title "VailerFootball $V" --notes "להורדה: VailerFootball-Setup.exe" dist/VailerFootball-Setup.exe dist/latest.json
           gh release edit "v$V" --draft=false --latest
