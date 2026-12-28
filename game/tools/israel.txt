@@ -1,0 +1,387 @@
+@524|Maccabi Tel Aviv|מכבי תל אביב|MTA|בלומפילד|29400|73|ffd400|003a8c|0
+1|GK|Ofek Melika|אופק מליקה|68|21
+2|RB|James Tavernier|ג'יימס טברנייר|73|34|ENG
+5|CB|Mohamed Ali Camara|מוחמד עלי קמארה|72|29|GUI
+6|CB|Tyrese Asante|טיירס אסאנטה|72|24|NED
+9|ST|Ester Sokler|אסטר סוקלר|72|27|SVN
+10|AM/LW|Kervin Andrade|קרווין אנדראדה|73|21|VEN
+11|RB/LB|Sagiv Yehezkel|שגיב יחזקאל|73|31
+13|CB|Raz Shlomo|רז שלמה|71|27
+14|LB|Denny Gropper|דני גרופר|71|27
+16|AM/CM|Gabi Kanichowsky|גבי קניקובסקי|75|28
+17|CM/DM|Kristijan Belić|קריסטיאן בליץ'|72|25|SRB
+18|DM|Dan Glazer|דן גלזר|72|29
+19|ST/RW|Elad Madmon|אלעד מדמון|71|22
+22|RB/CB|Noam Ben Harush|נועם בן הרוש|68|21
+23|LW|Ori Azo|אורי עזו|67|20
+25|LB/CB|Shahar Rosen|שחר רוזן|67|23
+28|DM/CM|Issouf Sissokho|איסוף סיסוקו|73|24|MLI
+29|LW/RW|Hélio Varela|אליו ורלה|74|24|CPV
+30|CM/AM|Itamar Noy|איתמר נוי|71|25
+33|ST|Hisham Layous|הישאם ליוס|68|25
+36|CM|Ido Shahar|עידו שחר|71|24
+41|CB|Itay Ben Hemo|איתי בן חמו|69|24
+42|CM/AM|Dor Peretz|דור פרץ|76|31
+51|GK|Shalev Sa'adia|שלו סעדיה|60|20
+60|RW|Ilay Ben Simon|עילי בן סימון|62|17
+77|RW/LW|Osher Davida|אושר דוידה|73|25
+90|GK|Roi Mishpati|רועי משפתי|72|33
+98|ST|Ion Nicolaescu|איון ניקולאסקו|74|27|MDA
+@611|Maccabi Haifa|מכבי חיפה|MHA|סמי עופר|30950|73|00843d|ffffff|0
+1|GK|Omer Nir'on|עומר ניראון|67|24
+2|RB|Eli Dasa|אלי דסה|73|33
+3|CB|Sean Goldberg|שון גולדברג|73|31
+4|DM/CM|Ali Mohamed|עלי מוחמד|73|30|NIG
+7|AM/LW|Yair Mordechai|יאיר מרדכי|70|23
+8|CM|Yarin Levi|ירין לוי|69|21
+9|ST|Andrija Novakovich|אנדריה נובקוביץ'|71|29|USA
+10|AM|Bruninho|ברוניניו|73|26|BRA
+11|LW|Kenji Gorré|קנג'י חורה|72|31|CUW
+16|LB/LW|Kenny Saief|קני סייף|70|32
+17|LB|Yinon Feingezicht|ינון פיינגזיכט|69|23
+18|ST|Guy Melamed|גיא מלמד|72|33
+19|CM|Ethan Azoulay|איתן אזולאי|72|24
+21|RB/CB|Nigel Lonwijk|נייג'ל לונוויק|72|23|SUR
+22|RB|Zohar Zasno|זוהר זסנו|66|24
+25|RB|Jelle Bataille|ילה בטאיי|73|27|BEL
+26|ST|Silva Kani|סילבה קאני|70|25|TOG
+27|LB|Pierre Cornud|פייר קורנו|72|29|FRA
+29|CM|Eyad Khalaily|איאד חלאילי|67|20
+30|AM/RW|Pedro Brazão|פדרו ברזאו|72|23|POR
+31|CM|Amit Arazi|עמית ארזי|65|21
+35|CB|Noam Sztejfman|נועם שטייפמן|64|20
+36|AM|Navot Ratner|נבות רטנר|63|19
+37|CB|Elad Amir|אלעד אמיר|66|20
+38|ST|Adam Grimberg|אדם גרימברג|62|19
+39|LB|Arad Gaist|ארד גייסט|61|19
+40|GK|Shareef Keouf|שריף כיוף|71|25
+42|RW|Liam Luski|ליאם לוסקי|61|18
+44|CB|Pedrão|פדראו|73|29|BRA
+45|LW/ST|Cédric Don|סדריק דון|72|22|CIV
+55|GK|Omri Glazer|עמרי גלזר|75|30
+66|LB|Wenderson Tsunami|ונדרסון צונאמי|70|30|BRA
+90|GK|Glenn Alvin|גלן אלווין|58|19
+@13083|Hapoel Be'er Sheva|הפועל באר שבע|HBS|טרנר|16126|74|e30613|ffffff|0
+1|GK|Ofir Marciano|אופיר מרציאנו|74|36
+2|RB|Guy Mizrahi|גיא מזרחי|72|25
+3|CB|Matan Baltaxa|מתן בלטקסה|72|30
+4|CB|Miguel Vítor|מיגל ויטור|75|37
+5|LB|Pedro Amador|פדרו אמדור|72|27|POR
+7|CM/AM|Eliel Peretz|אליאל פרץ|75|29
+8|LW/AM|Mohammed Kna'an|מוחמד כנעאן|73|26
+9|ST|Zahi Ahmed|זאהי אחמד|72|25
+10|AM|Dan Bitton|דן ביטון|76|31
+11|RW|Amir Ganah|אמיר גנאח|73|22
+12|CB|Itay Rotman|איתי רוטמן|67|23
+13|LB|Ofir Davidzada|אופיר דוידזאדה|70|35
+14|RW/LW|Yonas Malede|יונס מלדה|71|26
+15|CB|Idan Nachmias|עידן נחמיאס|72|29
+17|CM|Amankwah Forson|אמנקווה פורסון|73|23|GHA
+19|ST|Amit Ohana|עמית אוחנה|64|20
+20|ST/LW|Javon East|ג'אבון איסט|73|31|JAM
+25|DM|Lucas Ventura|לוקאס ונטורה|74|28|BRA
+27|CM/LW|Yoni Stoyanov|יוני סטויאנוב|72|25|BUL
+28|CM|Niv Yehoshua|ניב יהושע|67|21
+34|GK|Marco Wolff|מרקו וולף|71|30|ARG
+36|GK|Yonatan Shani|יונתן שני|61|20
+44|CB|Djibril Diop|ג'יבריל דיופ|73|27|SEN
+45|RW|Muhammad Abu Rumi|מוחמד אבו רומי|68|22
+66|ST|Igor Zlatanović|איגור זלטנוביץ'|75|28|SRB
+70|LW|João Victor|ז'ואאו ויקטור|71|22|BRA
+90|ST|Adrián Ugarriza|אדריאן אוגריסה|72|29|PER
+@5218|Beitar Jerusalem|בית״ר ירושלים|BJE|טדי|31733|72|ffd200|111111|0
+2|LB/CB|Nana Antwi|ננה אנטווי|71|26|GHA
+4|CB|Brayan Carabalí|בראיין קרבאלי|72|27|COL
+5|CB|Gil Cohen|גיל כהן|70|26
+7|LW/RW|Yarden Shua|ירדן שועה|75|27
+8|CM|Ziv Ben Shimol|זיו בן שימול|68|22
+9|ST/LW|Johnbosco Kalu|ג'ונבוסקו קאלו|73|28|NGR
+10|AM|Adi Yona|עדי יונה|73|22
+11|RW|Timothy Muzie|טימוטי מוזי|72|25
+13|ST|Eugene Ansah|יוג'ין אנסה|71|31|GHA
+14|CB|Roey Elimelech|רועי אלימלך|68|24
+15|CM|Noam Muche|נועם מוצ'ה|67|23
+16|RB|Yarden Cohen|ירדן כהן|69|29
+18|ST|Ravid Abergil|רביד אברג'יל|63|22
+19|ST|Shon Weissman|שון ויסמן|74|30
+22|GK|Yehonathan Ozer|יהונתן עוזר|66|25
+25|LB|Liel Deri|ליאל דרעי|68|23
+26|CM/DM|Degats Worko|דגץ וורקו|68|22
+30|CM/AM|Tomer Yosefi|תומר יוספי|71|27
+33|GK|Dvir Nir|דביר ניר|57|19
+40|DM|Boris Enow|בוריס אנו|72|26|CMR
+44|CB|Luka Gadrani|לוקה גדרני|72|29|GEO
+55|GK|Miguel Silva|מיגל סילבה|73|31|POR
+77|AM/RW|Omer Atzili|עומר אצילי|78|33
+91|LB|Nevo Shedo|נבו שדו|63|23
+21|CM|Alexis Serna|אלכסיס סרנה|71|28|COL
+25|CB|Yuval Shalev|יובל שלו|59|19
+@900001|Hapoel Tel Aviv|הפועל תל אביב|HTA|בלומפילד|29400|72|e4002b|ffffff|0
+1|GK|Dor Binyamini|דור בנימיני|66|22
+4|CB|Chico|צ'יקו|72|28|BRA
+5|CB|Fernand Mayembo|פרנאן מאיימבו|72|30|CGO
+6|DM|Andrian Kraev|אנדריאן קראב|73|27|BUL
+7|LW/RW|Roy Korine|רועי קורין|70|24
+8|CM|Yonatan Ferber|יהונתן פרבר|68|21
+9|ST|Emmanuel Boateng|עמנואל בואטנג|72|30|GHA
+11|AM/LW|Stav Turiel|סתיו טוריאל|74|25
+14|CM|El Yam Kancepolsky|אל ים קנצ'פולסקי|71|22
+15|CM/AM|Roei Alkukin|רועי אלקוקין|70|22
+16|LB|Doron Leidner|דורון ליידנר|72|24
+17|CM|Itay Shavit|איתי שביט|65|23
+18|CB|Tal Archel|טל ארצ'ל|67|23
+19|ST/LW|Anas Mahamid|אנס מחאמיד|71|28
+21|CB/RB|Shahar Piven|שחר פיבן|70|30
+22|GK|Assaf Tzur|אסף צור|71|28
+23|DM|Amit Lemkin|עמית למקין|66|20
+27|RW|Mor Buskila|מור בוסקילה|67|24
+32|LB/CB|Yannick Leliendal|יאניק לליינדאל|71|24|SUR
+33|GK|Yanel Bazadog|ינאל בזדוג|57|19
+35|CM|Douglas Owusu|דאגלס אוווסו|71|21|GHA
+44|ST|Daniel Dappa|דניאל דאפה|66|20
+51|AM/ST|Omri Altman|עמרי אלטמן|70|32
+77|RW|Omri Levy|עומרי לוי|65|20
+97|RB|Marcus Coco|מרקוס קוקו|73|30|GLP
+98|CM/DM|Falcão|פלקאו|72|27|BRA
+@5945|Maccabi Netanya|מכבי נתניה|MNE|אצטדיון נתניה|13610|69|ffd100|111111|0
+1|GK|Niv Antman|ניב אנטמן|66|33
+2|RB|Grigori Morozov|גריגורי מורוזוב|69|32|RUS
+4|CB|Itay Ben Shabat|איתי בן שבת|67|26
+5|CB|Denis Kulikov|דניס קוליקוב|68|22
+6|CB|Bakary Konaté|בקארי קונאטה|69|23|MLI
+7|LW|Isaac|איזאק|69|22|BRA
+8|AM/RW|Dolev Haziza|דולב חזיזה|72|30
+9|ST|Eylon Almog|אילון אלמוג|70|27
+10|AM/CM|Oz Bilu|עוז בילו|69|25
+11|LW|Dor Hugi|דור חוגי|70|31
+12|RB/CB|Alon Azugi|אלון אזוגי|66|27
+13|CM|Nadav Niddam|נדב נידם|67|25
+14|CM|Liam Cohen|ליאם כהן|64|22
+15|CM|Maor Levi|מאור לוי|68|26
+16|AM|Bassam Zarora|בסאם זערורה|67|24
+17|ST|Yarin Abuhatzera|ירין אבוחצירה|61|20
+18|CM|Omri Shamir|עומרי שמיר|62|21
+21|ST|Oleksiy Talpa|אולכסי טלפה|66|20|UKR
+22|GK|Samu|סאמו|68|28|POR
+23|CB|Olivier Verdon|אוליבייה ורדון|72|30|BEN
+24|LB|Amit Cohen|עמית כהן|67|28
+25|CM/DM|Wylan Cyprien|וילאן סיפריאן|71|31|FRA
+26|LB/CB|Karem Jaber|כרם ג'אבר|67|26
+32|DM|Aziz Ouattara|עזיז וואטרה|70|25|CIV
+40|CB|Saba Khvadagiani|סבא חוודגיאני|69|23|GEO
+44|RB|Benny Feldman|בני פלדמן|60|20
+75|GK|Daniel Cohen|דניאל כהן|56|19
+83|ST|Matheus Davó|מתאוס דאבו|70|27|BRA
+98|DM|Gabriel Simion|גבריאל סימיון|68|28|ROU
+@9577|Hapoel Haifa|הפועל חיפה|HHA|סמי עופר|30950|69|e2231a|111111|0
+1|GK|Yoav Gerafi|יואב ג'ראפי|70|32
+2|RB|Noam Cohen|נועם כהן|65|24
+3|CB|Tamir Arbel|תמיר ארבל|65|24
+4|LB/CB|Dor Malul|דור מלול|68|37
+5|CB|Ivan Kričak|איבן קריצ'ק|69|30|SRB
+7|AM|Liran Rotman|לירן רוטמן|68|29
+8|DM|Cheikh Keita|שייח קייטה|68|24|MLI
+9|ST|William Agada|וויליאם אגדה|71|26|NGA
+10|CM|Shai Elias|שי אליאס|69|27
+11|LW|Sali Pahima|סאלי פחימה|64|21
+12|CM|Anis Porat Ayash|אניס פורת עייאש|65|20
+13|CB|Dario Župarić|דריו ז'ופאריץ'|70|34|CRO
+14|RW|Waheb Habiballah|ווהיב חביבאללה|68|28
+15|CM|Ya'ad Gonen|יעד גונן|65|22
+17|ST|Alon Turgeman|אלון תורג'מן|68|35
+18|LW|Itay Zafrani|איתי זעפרני|63|18
+19|ST|Sa'ar Elkayam|סער אלקיים|61|20
+20|RW|Ahmed Hamam|אחמד חמאם|62|21
+21|CM/DM|Cheickna Diakité|שייקנה דיאקיטה|69|22|MLI
+23|GK|Matan Ambar|מתן עמבר|60|21
+25|RB/CB|George Diba|ג'ורג' דיבה|65|24
+30|LW|Idan Dadia|עידן דדיה|63|22
+31|ST|Liam Nahum|ליאם נחום|60|19
+39|CM|Yahali Va'aknin|יהלי ועקנין|60|19
+42|DM|Tal Naim|טל נעים|61|20
+55|AM/RW|Naor Sabag|נאור סבג|67|32
+77|LB|Arial Mendy|אריאל מנדי|69|31|SEN
+92|ST|Hamed Mu'ataz|חאמד מועתז|61|21
+@20970|Hapoel Jerusalem|הפועל ירושלים|HJE|טדי|31733|68|d6001c|111111|1
+1|GK|Ben Gordin|בן גורדין|64|22
+3|CB|Noam Malmoud|נועם מלמוד|65|24
+4|CB|Yonathan Laish|יהונתן לייש|64|24
+8|CM|Ilay Madmon|עילאי מדמון|67|23
+9|RW/ST|Edward Chilufya|אדוארד צ'ילופיה|71|26|ZAM
+10|ST|Vitalie Damascan|ויטליה דמשקן|69|27|MDA
+11|LW|Yanai Distelfeld|ינאי דיסטלפלד|64|22
+13|GK|Guy Bar|גיא בר|57|21|USA
+14|CM/DM|Omer Abuhav|עומר אבוהב|65|26
+16|RB|Omer Agvadish|עומר אגבדיש|65|25
+17|ST|Sani Abdulsalam|סאני עבדולסלאם|68|22|NGR
+18|LB|Li On Mizrahi|לי און מזרחי|65|24
+20|RB|Ofek Nadir|אופק נדיר|66|26
+21|CM|Ayano Preda|איינאו פרדה|66|24
+22|CB|Tamir Haimovich|תמיר חיימוביץ'|63|23
+23|DM|Netanel Shiferaw|נתנאל שיפראו|62|21
+25|LW|Andrew Idoko|אנדרו אידוקו|68|22|NGR
+26|LB|Idan Cohen|עידן כהן|62|22
+27|RW|Mohamed Diab|מוחמד דיאב|62|21
+33|ST|Israel Dappa|ישראל דאפה|63|20
+55|GK|Nadav Zamir|נדב זמיר|67|24
+70|CB|Zuberu Sharani|זוברו שראני|68|26|TOG
+77|LW/AM|Ohad Almagor|אוהד אלמגור|66|24
+91|DM/CM|Christ Tiéhi|כריסט טייהי|70|28|CIV
+95|GK|Ilay Tovim|עילאי טובים|55|18
+@8329|Bnei Sakhnin|בני סכנין|BSK|דוחא|8500|68|d50032|ffffff|0
+1|GK|David Ben Lulu|דוד בן לולו|63|24
+2|RB|Maroun Gantous|מארון גנטוס|68|29
+3|LB|Karlo Bručić|קרלו ברוצ'יץ'|69|34|CRO
+7|LW/RW|Mustapha Sheikh Yousef|מוסטפא שייח' יוסף|66|23
+8|CM|Maicom David|מאיקום דויד|69|29|BRA
+9|ST|Artur Miranyan|ארטור מיראניאן|69|30|ARM
+10|AM|Mathew Anim Cudjoe|מתיו אנים קאדג'ו|68|22|GHA
+11|LW|Ibrahima Dramé|איברהימה דראמה|68|25|SEN
+16|ST|Shaker Abu Husein|שאכר אבו חוסיין|62|22
+17|CB|Hassan Hilu|חסן חילו|67|27
+19|ST|Stav Nahmani|סתיו נחמני|66|23
+20|CM|Mohammed Ganame|מוחמד גנאמה|63|22
+21|AM/CM|Jubayer Bushnak|ג'ובייר בושנאק|66|22
+22|GK|Mohammed Abu Nil|מוחמד אבו ניל|67|25
+26|CB|Omer Korsia|עומר קורסיה|67|24
+29|RW|Ahmed Salman|אחמד סלמאן|65|26
+32|GK|Majid Suleiman|מג'יד סולימאן|56|20
+55|CB/DM|Max Grechkin|מקס גרצ'קין|67|29
+75|DM|Johan Nzi|יוהאן נזי|67|24|MAD
+77|ST|James Adeniyi|ג'יימס אדניי|68|33|NGA
+92|CM|Durel Avounou|דורל אבונו|69|28|CGO
+37|RB/LB|Ahmed Taha|אחמד טאהא|66|21
+@8327|Ironi Kiryat Shmona|עירוני קריית שמונה|IKS|אצטדיון נתניה|13610|67|0057b8|ffffff|0
+1|GK|Nikola Đurković|ניקולה דורקוביץ'|67|26|SRB
+4|CB|Amit Glazer|עמית גלזר|63|26
+6|CB|Ofir Benbenisti|אופיר בנבנישתי|64|25
+7|RW|Amadou Sagna|אמאדו סאנייה|69|27|SEN
+8|CM|Talles Costa|טאלס קוסטה|69|23|BRA
+10|AM/CM|Ariel Sheratzky|אריאל שרצקי|67|23
+11|RB|Shay Sabah|שי סבח|62|22
+12|ST|Joan Halabi|ג'ואן חלבי|65|24
+14|LB|Harel Goldenberg|הראל גולדנברג|62|22
+15|CM|Yoav Karadi|יואב קראדי|61|22
+16|DM/CB|Mor Siman Tov|מור סימן טוב|64|23
+17|CB|Itzik Shoolmayster|איציק שולמייסטר|63|28
+18|LW|Ori Shnaper|אורי שנאפר|61|21
+19|GK|Daniel Tenenbaum|דניאל טננבאום|67|31|BRA
+20|LB|Ovadia Darwish|עובדיה דרוויש|63|24
+21|CM/AM|Rufat Abdullazade|רופאט עבדולאזאדה|68|25|AZE
+26|CB|Nemanja Ljubisavljević|נמניה ליוביסבלייביץ'|69|29|SRB
+28|RB|Ido Vaier|עידו וייר|63|30
+29|CM|Yehonathan Malka|יהונתן מלכה|61|21
+30|LW/ST|Awajo Asefa|אווג'ו אספה|64|24
+32|CB|Shay Ben David|שי בן דוד|66|29
+39|ST|Niv Gabay|ניב גבאי|64|21
+44|CB|Shon Edri|שון אדרי|60|21
+63|RW/RB|Alex Sola|אלכס סולה|68|26|ANG
+@22311|Ironi Tiberias|עירוני טבריה|ITB|ברל|5200|66|005eb8|ffffff|1
+1|GK|Gad Amos|גד עמוס|66|37
+3|CB/DM|David Keltjens|דוד קלטינס|65|31
+4|CB|Sambinha|סמביניה|67|33|GNB
+5|CB|Nehoray Chen|נהוראי חן|60|21
+8|CM|Ariel Cohen|אריאל כהן|63|22
+9|ST|Itamar Shviro|איתמר שבירו|67|28
+10|AM|Bar Cohen|בר כהן|67|25
+11|LW/RW|Samer Farhud|סאמר פרהוד|66|25
+12|RW|Qays Ghanem|קייס גאנם|65|28
+13|RB|Ziv Morgan|זיו מורגן|64|26
+14|CB|Guy Sanker|גיא סנקר|61|23
+17|LB|Ron Unger|רון אונגר|63|25
+18|DM/CM|Eden Shamir|עדן שמיר|67|31
+19|RB|Gal Ma'atuk|גל מעתוק|60|22
+20|LB|Ran Haliwa|רן חליווה|61|24
+22|GK|Ido Sharon|עידו שרון|64|24
+23|CM/DM|Chris Kouakou|כריס קוואקו|68|27|CIV
+24|CM|Yarin Shyovitz|ירין שיוביץ|60|21
+25|AM|Roei Shahar|רועי שחר|61|22
+27|CM|Yarin Swisa|ירין סוויסה|61|22
+30|RW|Mansour Badjie|מנסור בג'י|67|23|GAM
+37|CB|Ondřej Bačo|אונדריי באצ'ו|67|30|CZE
+47|CB|Daniel Joulani|דניאל ג'ולאני|63|22|UKR
+55|GK|Jones Abu Ganima|ג'ונס אבו גנימה|56|20
+77|ST|Agam Yehuda|אגם יהודה|61|21
+84|LW|Néné Gbamblé|ננה גבמבלה|68|22|CIV
+6|CM|Niv Gotlieb|ניב גוטליב|64|23
+@900002|Hapoel Petah Tikva|הפועל פתח תקווה|HPT|המושבה|11500|67|0072ce|ffffff|0
+1|GK|Omer Katz|עומר כץ|66|25
+2|CB/RB|Avishay Cohen|אבישי כהן|66|31
+3|CB|Harel Shalom|הראל שלום|63|26
+4|CB|Diego Arroyo|דייגו ארויו|67|21|BOL
+5|CB|Alex Moucketou-Moussounda|אלכס מוקטו־מוסונדה|69|25|GAB
+6|DM|Itay Ehud|איתי אהוד|63|22
+7|CM|Roy Levy|רועי לוי|65|26
+8|CM/AM|Tomer Altman|תומר אלטמן|65|27
+9|ST|Franck Rivollier|פרנק ריבולייה|66|28|FRA
+11|LW/ST|Hamidou Keyta|חמידו קייטה|69|31|FRA
+12|LB|Stav Israeli|סתיו ישראלי|61|22
+14|CM/DM|Edmond Asante|אדמונד אסאנטה|66|20|GHA
+16|CM|Roee David|רועי דוד|62|23
+18|GK|Amit Mashiah|עמית משיח|58|22
+20|RB|Or Israelov|אור ישראלוב|65|21
+24|ST|Guy Badash|גיא בדש|64|32
+26|CM/AM|Karim Kimvuidi|קארים קימבואידי|68|24|COD
+28|AM|Noam Cohen|נועם כהן|62|23
+29|DM|Boni Amian|בוני עמיאן|67|23|CIV
+34|RW|Omri Cohen|עמרי כהן|61|21
+72|LB/RB|Yazen Nassar|יזן נסאר|65|29
+77|LW/RW|Clé|קלה|69|29|CPV
+19|ST|Erick Bile|אריק ביל|66|21|CIV
+@2983|Maccabi Petah Tikva|מכבי פתח תקווה|MPT|המושבה|11500|67|0a4ea2|ffffff|0
+1|GK|Dor Hevron|דור חברון|65|24
+7|LW/AM|Kyle Spence|קייל ספנס|66|28|ENG
+8|CM|Lee-Yam Dan|לי ים דן|62|21
+9|ST|Samuel Owusu|סמואל אווסו|67|24|GHA
+10|AM/ST|Ariel Lugassy|אריאל לוגסי|64|22
+11|RW|Yuval Kretzo|יובל קרצ'ו|62|22
+12|RB|Itay Baruch|איתי ברוך|62|23
+14|CM|Omer Shirazi|עומר שירזי|61|21
+15|CM|Adar Ratner|אדר רטנר|61|22
+16|DM|Noam Shemesh|נועם שמש|61|22
+17|LB|Aviv Salem|אביב סאלם|65|27
+18|CB|Eitan Tibi|איתן טיבי|67|38
+20|CM/AM|Ido Cohen|עידו כהן|63|23
+21|DM/CM|Ibrahima Soumah|איברהימה סומה|67|24|GUI
+22|CB|Bashar Abdach|באשר עבדאח|62|23
+26|CB|Guy Dezent|גיא דזנט|64|27
+27|CM|Yoav Koren|יואב קורן|60|21
+30|RB|Or Dadia|אור דדיה|67|29
+32|LB|Mohammed Hindy|מוחמד הינדי|64|23
+39|GK|Maor Erlich|מאור ארליך|56|20
+44|CB|Pavlos Korrea|פבלוס קוריאה|68|28|CYP
+53|AM/CM|Liran Hazan|לירן חזן|65|22
+77|LW/RW|José Cortés|חוסה קורטס|68|31|COL
+97|ST|Marko Rakonjac|מרקו רקוניאץ|69|26|MNE
+99|CM|Eyal Inbrum|אייל אינברום|61|26
+5|CB|Yao Eloge|יאו אלוז'|66|23|CIV
+@900003|Hapoel Ramat Gan|הפועל רמת גן|HRG|אצטדיון רחובות|6000|65|d2232a|ffffff|1
+2|RB|Yabelo Getachew|יאבלו גטאצ'ו|62|21
+3|LB|Daniel Tishler|דניאל טישלר|62|20
+4|CB|Márcio Silva|מרסיו סילבה|65|28
+5|CB|Jota|ז'וטה|67|27|POR
+6|CB|Moshe Meir|משה מאיר|62|24
+7|AM/CM|Maxim Plakuschenko|מקסים פלקושצ'נקו|67|30
+8|CM|Idan Baranes|עידן ברנס|64|22
+9|ST|Marius Noubissi|מריוס נוביסי|67|29|CMR
+10|AM/LW|Moshe Semel|משה סמל|66|22
+11|LW|David Asanka|דוד אסנקה|62|24
+14|RW|Hod Messika|הוד מסיקה|61|23
+15|CB|Noam Schwartz|נועם שוורץ|60|20
+16|CM|Amit Tzur|עמית צור|60|23
+17|LB|Omer Itzhak|עומר יצחק|62|25
+18|CM|Oli Cohen Bergman|אולי כהן ברגמן|59|21
+20|DM|Christopher Boniface|כריסטופר בוניפאס|66|24|NGR
+21|AM|Ido Oli|עידו אולי|61|20
+22|GK|Ben Parduaro|בן פרדוארו|62|24
+24|DM|Tamir Glazer|תמיר גלזר|62|25
+27|CM|Ofek Ovadia|אופק עובדיה|63|24
+28|CM|Matan Hozez|מתן חוזז|64|29
+33|CB|Fard Ibrahim|פארד איברהים|66|26|GHA
+36|LB/CB|Dudu Twito|דודו טוויטו|63|32
+37|RB|Ido Mizrahi|עידו מזרחי|60|22
+55|GK|Amit Reif|עמית רייף|64|27
+66|DM|Srđan Mijailović|סרג'אן מייאילוביץ'|67|32|SRB
+77|RW|Liam Aluk|ליאם אלוק|60|20
+98|GK|Tomer Haran|תומר הרן|55|19
+99|ST/LW|Luan Campos|לואן קמפוס|67|24|BRA

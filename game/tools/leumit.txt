@@ -1,0 +1,16 @@
+5269|F.C. Ashdod|מ.ס. אשדוד|ASH|י״א אשדוד|7800|63|ffd100|d5001c|1
+21517|Maccabi Bnei Reineh|מכבי בני ריינה|MBR|ברל|5200|62|ffffff|0057b8|0
+900011|Bnei Yehuda Tel Aviv|בני יהודה|BYE|שכונת התקווה|2700|60|f47b20|111111|0
+900012|F.C. Kafr Qasim|מ.ס. כפר קאסם|KQS|עירוני בת ים|2800|58|007a3d|ffffff|0
+900013|F.C. Kiryat Yam|מ.ס. קריית ים|KYM|אצטדיון עכו|5000|57|0068b3|ffffff|1
+900014|Hapoel Acre|הפועל עכו|HAC|אצטדיון עכו|5000|57|d71920|ffffff|1
+900015|Hapoel Afula|הפועל עפולה|HAF|עפולה עילית|3000|57|e31b23|ffffff|0
+900016|Hapoel Kfar Saba|הפועל כפר סבא|HKS|לויטה|5800|60|00843d|ffffff|1
+900017|Hapoel Kfar Shalem|הפועל כפר שלם|HSH|שכונת התקווה|2700|57|c8102e|111111|0
+900018|Hapoel Ra'anana|הפועל רעננה|HRA|עירוני הרצליה|8100|57|e4002b|ffffff|0
+900019|Hapoel Rishon LeZion|הפועל ראשון לציון|HRL|הברפלד|6000|59|d50032|ffffff|1
+900020|Ironi Modi'in|עירוני מודיעין|IMO|עירוני לוד|3000|56|0a3d91|ffd100|0
+900021|Maccabi Akhi Nazareth|מכבי אחי נצרת|MAN|אצטדיון עילוט|4900|57|1a5fb4|ffffff|0
+900022|Maccabi Herzliya|מכבי הרצליה|MHE|עירוני הרצליה|8100|58|0067b1|ffd100|1
+900023|Maccabi Kiryat Gat|מכבי קריית גת|MKG|אצטדיון רחובות|6000|56|0050a0|ffffff|0
+900024|Maccabi Jaffa|מכבי יפו|MJA|נס ציונה|3000|57|1e64b7|ffffff|1

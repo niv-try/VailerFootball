@@ -1,0 +1,81 @@
+# כל שינוי ב־main נבנה ונבדק על Windows. אם מספר הגרסה ב־game/package.json חדש, הוא גם מתפרסם, והמשחק מתעדכן לבד אצל כולם.
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: release
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      v: ${{ steps.v.outputs.v }}
+      fresh: ${{ steps.v.outputs.fresh }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - id: v
+        run: |
+          V=$(node -p "require('./game/package.json').version")
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "fresh=false" >> "$GITHUB_OUTPUT"; else echo "fresh=true" >> "$GITHUB_OUTPUT"; fi
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis
+      - run: (cd game && npm ci) && (cd desktop && npm ci)
+      - run: cd game && node --test test/*.test.js
+      - uses: actions/cache@v4
+        with: { path: .cache, key: "deps-${{ hashFiles('desktop/deps.json') }}" }
+      - name: build
+        run: |
+          PREV=
+          if gh release view --json tagName >/dev/null 2>&1; then gh release download -p latest.json -O prev.json; PREV=prev.json; fi
+          node desktop/build.mjs $PREV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          compression-level: 0
+          path: |
+            dist/VailerFootball-Setup.exe
+            dist/VailerFootball-Light.zip
+            dist/latest.json
+            dist/blobs
+  windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - run: cd game && npm ci
+      - run: node desktop/test-windows.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: shots, if-no-files-found: ignore }
+  publish:
+    needs: [build, windows]
+    if: needs.build.outputs.fresh == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      V: ${{ needs.build.outputs.v }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - name: files first, then the version itself
+        run: |
+          if [ -n "$(ls dist/blobs 2>/dev/null)" ]; then
+            gh release view "files-$V" >/dev/null 2>&1 || gh release create "files-$V" --target "$GITHUB_SHA" --prerelease --latest=false --title "קבצי עדכון $V" --notes "קבצים למנגנון העדכון. לא מורידים מכאן."
+            gh release upload "files-$V" dist/blobs/* --clobber
+          fi
+          gh release create "v$V" --target "$GITHUB_SHA" --draft --title "VailerFootball $V" --notes "להורדה: VailerFootball-Setup.exe" dist/VailerFootball-Setup.exe dist/VailerFootball-Light.zip dist/latest.json
+          gh release edit "v$V" --draft=false --latest

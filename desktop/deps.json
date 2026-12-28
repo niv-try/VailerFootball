@@ -1,0 +1,5 @@
+{
+ "electron": { "url": "https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip", "sha": "995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3" },
+ "node": { "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip", "sha": "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e" },
+ "cloudflared": { "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-windows-amd64.exe", "sha": "6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264" }
+}
