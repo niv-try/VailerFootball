@@ -1,6 +1,6 @@
 // תצוגת המשחק בתלת־ממד: שחקנים, מצלמות (עמדת המאמן), הילוך חוזר, חדר הלבשה וניהול ביצועים
-import * as T from'../vendor/three.module.js';import{Player,kitOf,mixc,useBody,LEAD}from'./body.js';import{ath,loadAthlete,dress}from'./athlete.js';import{L,W,buildStadium,canvasTex,loadCrowd}from'./stadium.js';import{Locker}from'./locker.js';import{Locker as Locker0}from'./locker0.js';import{loadHuman}from'./human.js';import{Post}from'./post.js';import{Crew}from'./refs.js';import{Coaches,Medics}from'./touch.js';import{UE}from'./unreal.js';
-useBody({get:ath,dress});export const preload=()=>Promise.all([loadAthlete().catch(e=>console.error(e)),loadCrowd()]);
+import * as T from'../vendor/three.module.js';import{Player,kitOf,mixc,useBody,LEAD,loadMocap}from'./body.js';import{ath,loadAthlete,dress}from'./athlete.js';import{L,W,buildStadium,canvasTex,loadCrowd}from'./stadium.js';import{Locker}from'./locker.js';import{Locker as Locker0}from'./locker0.js';import{loadHuman}from'./human.js';import{Post}from'./post.js';import{Crew}from'./refs.js';import{Coaches,Medics}from'./touch.js';import{UE}from'./unreal.js';
+useBody({get:ath,dress});export const preload=()=>Promise.all([loadMocap(),loadAthlete().catch(e=>console.error(e)),loadCrowd()]);
 const PI=Math.PI,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 const X=x=>x-L/2,Z=y=>y-W/2;
 // מעל הרמה הרגילה: עוד חמש דרגות איכות, שנפתחות לבד כל עוד יש למחשב כוח. [רזולוציה, שכבות דשא, צל, גבעולים, דגימות AO, AO מלא, חידוד]
