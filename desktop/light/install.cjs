@@ -30,6 +30,7 @@ for (const d of [folder('Desktop', path.join(process.env.USERPROFILE, 'Desktop')
   try { fs.writeFileSync(path.join(d, 'VailerFootball.lnk'), link); console.log('  Shortcut: ' + d); } catch (e) { console.log('  ' + e.message); }
 }
 if (process.env.VF_NO_START) process.exit(0);
-spawn(node, [start], { cwd: to, detached: true, stdio: 'ignore' }).unref();
+// החלון השחור של node נפתח ממוזער, כמו מהסמל
+spawn('cmd', ['/d', '/s', '/c', `"start "VailerFootball" /min "${node}" "${start}""`], { cwd: to, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true }).unref();
 console.log('  Done. From now on, open the game from the VailerFootball icon on the desktop.');
 setTimeout(() => process.exit(0), 4000);
