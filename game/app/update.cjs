@@ -95,8 +95,12 @@ async function install(m, root, progress = () => {}) {
     const from = bySha.get(f.sha);
     if (from && fs.existsSync(from)) {
       fs.mkdirSync(path.dirname(to), { recursive: true });
-      fs.copyFileSync(from, to);
+      fs.rmSync(to, { force: true });
+      // בין גרסאות שהתעדכנו מספיק קישור, כדי ש־Unreal לא יועתק מחדש בכל עדכון. מתיקיית ההתקנה מעתיקים, כי המתקין כותב עליה
+      const linked = root.startsWith(VERSIONS + path.sep);
+      try { if (!linked) throw 0; fs.linkSync(from, to); } catch { fs.copyFileSync(from, to); }
       if (await sha(to) === f.sha) continue;
+      fs.rmSync(to, { force: true });
     }
     todo.push([f, to]);
   }

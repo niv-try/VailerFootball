@@ -4,6 +4,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import update from '../game/app/update.cjs';
 import * as ResEdit from 'resedit';
 import pngToIco from 'png-to-ico';
 
@@ -92,7 +93,9 @@ fs.writeFileSync(path.join(play, 'game', 'files.json'), JSON.stringify(Object.fr
 run('unzip', ['-q', '-j', node, '*/node.exe', '-d', light]);
 run('zip', ['-q', '-r', '-9', path.join(DIST, 'VailerFootball-Light.zip'), 'VailerFootball'], { cwd: path.join(DIST, 'light') });
 
-// 4. קובץ העדכון
+// 4. קובץ העדכון. שם קובץ שהעדכון לא מקבל, למשל עם רווח, עוצר את הבנייה כאן ולא אצל השחקנים
 const s = fs.readFileSync(setup);
-fs.writeFileSync(path.join(DIST, 'latest.json'), JSON.stringify({ v: V, runtime: RUNTIME, setup: { url: `${BASE}/v${V}/VailerFootball-Setup.exe`, sha: sha(s), size: s.length }, files }));
+const feed = { v: V, runtime: RUNTIME, setup: { url: `${BASE}/v${V}/VailerFootball-Setup.exe`, sha: sha(s), size: s.length }, files };
+if (!update.valid(feed)) throw Error('latest.json is not valid: ' + Object.keys(files).filter(p => !update.valid({ ...feed, files: { 'app/main.cjs': files['app/main.cjs'], 'package.json': files['package.json'], [p]: files[p] } })));
+fs.writeFileSync(path.join(DIST, 'latest.json'), JSON.stringify(feed));
 console.log(`${V}: ${Object.keys(files).length} files, ${fresh} new (${(bytes / 1e6).toFixed(1)} MB). Setup ${(s.length / 1e6).toFixed(0)} MB, light ${(fs.statSync(path.join(DIST, 'VailerFootball-Light.zip')).size / 1e6).toFixed(0)} MB`);
