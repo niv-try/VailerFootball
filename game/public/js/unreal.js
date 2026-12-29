@@ -8,7 +8,7 @@ class Link{
  // רמת הגרפיקה: 3 הכי יפה, 0 הכי קלה. נשלחת מיד, וגם בתחילת כל משחק
  level(n){this.q=n;localStorage.vfUq=n;this.json({k:'quality',v:n})}
  get has(){return!!globalThis.vailer?.unreal}
- async open(){if(!this.has||this.ws||this.wait)return;this.wait=1;const r=await globalThis.vailer.unreal('start').catch(()=>null);this.wait=0;const c=r?.ok;if(!c?.port){this.err=r?.err||'';return}
+ async open(){if(!this.has||this.ws||this.wait)return;this.wait=1;const r=await globalThis.vailer.unreal('start').catch(()=>null);this.wait=0;const c=r?.ok;if(!c?.port){this.err=r?.err||'Unreal לא נפתח';return}this.err='';
   const w=this.ws=new WebSocket(`ws://127.0.0.1:${c.port}/?t=${c.token}`);w.binaryType='arraybuffer';w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.k==='up'){const was=this.up;this.up=!!m.on;if(this.up&&!was&&this.v){this.v.uer=null;if(this.v.room)this.v.room.ue=null}if(!this.up)this.drawn=false}if(m.k==='ready'){if(m.room){if(this.v?.room?.ue)this.v.room.ue.ok=true}else this.drawn=true}if(m.k==='stats')this.stats=m};w.onclose=()=>{this.ws=null;this.up=this.drawn=false;if(this.v&&!this.dead)setTimeout(()=>this.open(),1500)}}
  send(b){if(this.ws?.readyState===1)this.ws.send(b)}
  json(o,...b){this.send(pack(o,...b))}
@@ -19,7 +19,11 @@ class Link{
  detach(v){if(this.v!==v)return;this.v=null;this.drawn=false;this.json({k:'end'});this.look(v,false)}
  look(v,on){if(v.ueOn===on)return;v.ueOn=on;document.body.classList.toggle('ue',on);this.json({k:'show',on});globalThis.vailer?.unreal?.('show',on)}
  // נקרא במקום הציור הרגיל. מחזיר true כשאין צורך לצייר ב-WebGL
- draw(v){if(!this.use(v)){this.look(v,false);return false}if(!v.uer){this.drawn=false;v.uer=new Scene(v,this)}const r=v.uer;r.frame();if(!this.drawn){this.look(v,false);return false}this.look(v,true);return true}
+ // מסך הטעינה נשאר עד ש-Unreal באמת מצייר, כדי שלא תופיע קודם הגרפיקה הרגילה. אם הוא לא נפתח, ממשיכים בלעדיו
+ cover(el){return this.on&&this.has&&!this.err?{el,t:performance.now()}:(el?.remove(),null)}
+ draw(v){const w=v.wt;if(w){const n=performance.now(),ok=v.uer&&this.drawn;if(ok)w.ok??=n;if(ok?n-w.ok>150:!this.on||this.err||n-w.t>25000){w.el.remove();v.wt=null}else if(!this.use(v))return true}
+  const r=this.paint(v);return r||!!v.wt}
+ paint(v){if(!this.use(v)){this.look(v,false);return false}if(!v.uer){this.drawn=false;v.uer=new Scene(v,this)}const r=v.uer;r.frame();if(!this.drawn){this.look(v,false);return false}this.look(v,true);return true}
  // חדר ההלבשה. עד שהוא מוכן ב-Unreal נשארת התמונה שכבר על המסך, ואם זה מתעכב מציירים אותו ב-WebGL. מחזיר true כשאין צורך לצייר
  room(v,R){if(!this.use(v)){R.ue=null;return false}const r=R.ue??=new Room(v,this,R);r.frame();if(r.ok){this.look(v,true);return true}return!!v.ueOn&&performance.now()-r.t0<4000}
  roomend(R){if(R.ue){R.ue=null;this.json({k:'roomend'})}}
