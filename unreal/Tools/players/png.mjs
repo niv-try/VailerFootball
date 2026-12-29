@@ -1,0 +1,13 @@
+// Small PNG reader and writer for the texture steps (8 and 16 bit, no interlace)
+import fs from'fs';import zlib from'zlib';
+export function read(f){const b=fs.readFileSync(f);let o=8,w,h,d,c,id=[];while(o<b.length){const n=b.readUInt32BE(o),t=b.toString('latin1',o+4,o+8),D=b.subarray(o+8,o+8+n);if(t==='IHDR'){w=D.readUInt32BE(0);h=D.readUInt32BE(4);d=D[8];c=D[9]}else if(t==='IDAT')id.push(D);o+=12+n}
+ const ch={0:1,2:3,4:2,6:4}[c],B=d/8,bp=ch*B,st=w*bp,r=zlib.inflateSync(Buffer.concat(id)),p=Buffer.alloc(st*h);
+ for(let y=0;y<h;y++){const ft=r[y*(st+1)],s=y*(st+1)+1,q=y*st;for(let x=0;x<st;x++){const a=x>=bp?p[q+x-bp]:0,u=y?p[q+x-st]:0,ul=y&&x>=bp?p[q+x-st-bp]:0;let v=r[s+x];if(ft===1)v+=a;else if(ft===2)v+=u;else if(ft===3)v+=(a+u)>>1;else if(ft===4){const e=a+u-ul,A=Math.abs(e-a),U=Math.abs(e-u),L=Math.abs(e-ul);v+=A<=U&&A<=L?a:U<=L?u:ul}p[q+x]=v&255}}
+ const out=new Uint8Array(w*h*4);for(let i=0;i<w*h;i++)for(let k=0;k<4;k++)out[i*4+k]=k<ch?p[i*bp+k*B]:k===3?255:ch<3?p[i*bp]:0;return{w,h,p:out}}
+const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+export function write(f,{w,h,p}){const raw=Buffer.alloc((w*4+1)*h);for(let y=0;y<h;y++)Buffer.from(p.buffer,p.byteOffset+y*w*4,w*4).copy(raw,y*(w*4+1)+1);
+ const ck=(t,d)=>{const b=Buffer.alloc(12+d.length);b.writeUInt32BE(d.length,0);b.write(t,4,'latin1');d.copy(b,8);let c=~0;for(let i=4;i<8+d.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);b.writeUInt32BE((~c)>>>0,8+d.length);return b};
+ const H=Buffer.alloc(13);H.writeUInt32BE(w,0);H.writeUInt32BE(h,4);H[8]=8;H[9]=6;fs.writeFileSync(f,Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),ck('IHDR',H),ck('IDAT',zlib.deflateSync(raw,{level:4})),ck('IEND',Buffer.alloc(0))]))}
+export function resize(s,W,H=W){const o=new Uint8Array(W*H*4),fx=s.w/W,fy=s.h/H;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const a=[0,0,0,0];let n=0;for(let v=Math.floor(y*fy);v<Math.max(Math.floor(y*fy)+1,Math.floor((y+1)*fy));v++)for(let u=Math.floor(x*fx);u<Math.max(Math.floor(x*fx)+1,Math.floor((x+1)*fx));u++){for(let k=0;k<4;k++)a[k]+=s.p[(v*s.w+u)*4+k];n++}for(let k=0;k<4;k++)o[(y*W+x)*4+k]=a[k]/n}return{w:W,h:H,p:o}}
+export function sheet(f,items,S=480,cols=4){const R=Math.ceil(items.length/cols),o={w:S*cols,h:S*R,p:new Uint8Array(S*cols*S*R*4).fill(255)};items.forEach((im,i)=>{const r=resize(im,S),X=(i%cols)*S,Y=Math.floor(i/cols)*S;for(let y=0;y<S;y++)o.p.set(r.p.subarray(y*S*4,(y+1)*S*4),((Y+y)*o.w+X)*4)});write(f,o)}
+export const chan=(s,k)=>{const p=new Uint8Array(s.p.length);for(let i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=s.p[i+k];p[i+3]=255}return{w:s.w,h:s.h,p}};

@@ -1,0 +1,5 @@
+# how alike two sets of pictures are, in 32 x 18 blocks so that moving people matter little: same.ps1 -A pk2 -B ed2
+param([string]$A,[string]$B)
+Add-Type -A System.Drawing; $w=(Resolve-Path "$PSScriptRoot\..\..\..\Saved\Review\players\work").Path
+function Get-Blocks($f){ $b=[Drawing.Bitmap]::FromFile($f); $s=New-Object Drawing.Bitmap 32,18; $g=[Drawing.Graphics]::FromImage($s); $g.InterpolationMode='HighQualityBilinear'; $g.DrawImage($b,0,0,32,18); $g.Dispose(); $b.Dispose(); $o=for($y=0;$y -lt 18;$y++){for($x=0;$x -lt 32;$x++){$c=$s.GetPixel($x,$y); $c.R; $c.G; $c.B}}; $s.Dispose(); ,$o }
+Get-ChildItem $w -Filter "$A-*.png" | % { $q=$_.FullName.Replace("\$A-","\$B-"); if(Test-Path $q){ $p=Get-Blocks $_.FullName; $r=Get-Blocks $q; $d=0; $m=0; $sp=0; $sr=0; for($i=0;$i -lt $p.Count;$i++){ $e=[math]::Abs($p[$i]-$r[$i]); $d+=$e; if($e -gt $m){$m=$e}; $sp+=$p[$i]; $sr+=$r[$i] }; "{0,-28} mean difference {1:N1} of 255, largest block {2}, brightness {3:N1} against {4:N1}" -f $_.BaseName,($d/$p.Count),$m,($sp/$p.Count),($sr/$p.Count) } }

@@ -1,0 +1,1 @@
+import*as P from'./png.mjs';const d='Saved/Review/player/tex/m/';const n=['Hair_S_SweptUp','Hair_S_Clean','Hair_S_Coil'];P.sheet('Saved/Review/players/work/atlas.png',n.flatMap(x=>{const a=P.read(d+x+'_CardsAtlas_Attribute.png');return[0,1,2,3].map(k=>P.chan(a,k))}),400,4)
