@@ -1,0 +1,9 @@
+// Cross-section of the far stand: distinct vertices of every mesh near x=20 and the seats' rows; fans per row
+import fs from'fs';const b=fs.readFileSync('Tools/night-who.rec'),geo={},ms=[];
+for(let o=0;o+4<=b.length;){const n=b.readUInt32LE(o),m=b.subarray(o+4,o+4+n);o+=4+n;if(m[0]!==1)continue;const l=m.readUInt32LE(1),j=JSON.parse(m.subarray(5,5+l)),d=m.subarray(5+l);if(j.k==='geo'){j.P=Array.from({length:j.n},(_,i)=>[0,1,2].map(k=>d.readFloatLE((i*3+k)*4)));const s=j.n*(j.uv?32:24);j.I=Array.from({length:j.ni},(_,i)=>d.readUInt32LE(s+i*4));geo[j.id]=j}if(j.k==='mesh')ms.push({...j,d})}
+const id=+process.argv[2];const M=ms.find(m=>m.id===id),g=geo[M.geo];
+if(M.inst){const rows={};for(let i=0;i<M.inst;i++){const e=k=>M.d.readFloatLE((i*16+k)*4),k=e(14).toFixed(2)+'/'+e(13).toFixed(2);(rows[k]??=[]).push([+e(12).toFixed(2),+e(0).toFixed(2),+e(5).toFixed(2),+e(2).toFixed(2)])}console.log(Object.keys(rows).length);for(const k of Object.keys(rows).sort((a,b)=>parseFloat(a)-parseFloat(b)))if(+process.argv[3]>Object.keys(rows).length||process.argv[3])console.log(k,rows[k].length,rows[k].sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x.join()).join(' | '))}
+else{// boxes: groups of connected triangles
+const p=g.P.map((_,i)=>i),f=a=>{while(p[a]!==a)a=p[a]=p[p[a]];return a},key={};g.P.forEach((v,i)=>{const k=v.map(x=>x.toFixed(3)).join();if(key[k]===undefined)key[k]=i;else p[f(i)]=f(key[k])});for(let i=0;i<g.ni;i+=3){p[f(g.I[i])]=f(g.I[i+1]);p[f(g.I[i])]=f(g.I[i+2])}
+const c={};g.P.forEach((v,i)=>{const q=c[f(i)]??={lo:[1e9,1e9,1e9],hi:[-1e9,-1e9,-1e9],n:0};q.n++;for(let k=0;k<3;k++){q.lo[k]=Math.min(q.lo[k],v[k]);q.hi[k]=Math.max(q.hi[k],v[k])}});
+const L=Object.values(c).filter(q=>q.lo[2]>36&&q.hi[0]<57&&q.lo[0]>-57);console.log(L.length,'parts');for(const q of L.slice(0,+process.argv[3]||40))console.log(q.n,q.lo.map(x=>x.toFixed(2)).join(),'..',q.hi.map(x=>x.toFixed(2)).join())}

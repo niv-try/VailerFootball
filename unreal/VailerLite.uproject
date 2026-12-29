@@ -1,0 +1,14 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Only for Tools/players/view/studio.ps1 when memory is short: the match renderer without the engine's optional plugins",
+	"DisableEnginePluginsByDefault": true,
+	"Modules": [ { "Name": "VailerMatch", "Type": "Runtime", "LoadingPhase": "Default" } ],
+	"Plugins": [
+		{ "Name": "TextureFormatOodle", "Enabled": true },
+		{ "Name": "ACLPlugin", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "OodleNetwork", "Enabled": false }
+	]
+}

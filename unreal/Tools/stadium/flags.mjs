@@ -1,0 +1,4 @@
+import fs from'fs';
+for(const file of process.argv.slice(2)){const b=fs.readFileSync(file),ch={},H={};let nf=0,T0=0,T1=0,coach=0;
+for(let o=0;o+4<=b.length;){const n=b.readUInt32LE(o),m=b.subarray(o,o+4+n);o+=4+n;if(m[4]===2){const c=m.readUInt32LE(112);T1=m.readDoubleLE(8);if(!nf)T0=T1;nf++;coach+=m[5]&1;for(let i=0,q=116;i<c;i++,q+=484){const id=m.readUInt32LE(q),f=m.readUInt32LE(q+4);const h=H[id]??={};h[f]=(h[f]||0)+1;const s=[5,6,7].map(k=>m.readFloatLE(q+8+4*(k-1)).toFixed(2)).join();(h.s??=new Set).add(s)}}else{const j=JSON.parse(m.subarray(9,9+m.readUInt32LE(5)));if(j.k==='char')ch[j.id]=j}}
+console.log(file,nf,'frames',((T1-T0)/1000).toFixed(1)+'s','coach frames',coach);let k=0;for(const id in ch){const c=ch[id],h=H[id]||{};console.log(k++,id,c.role,c.who?.id??'',c.who?.gk?'gk':'',c.who?.num??'',JSON.stringify({...h,s:undefined}),[...(h.s||[])].slice(0,2).join('|'),c.parts.map(p=>p.g+(p.hd?'*':'')).join(' '))}}

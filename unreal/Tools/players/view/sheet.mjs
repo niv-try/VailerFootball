@@ -1,0 +1,2 @@
+// sheet.mjs out.png cols width files... ; keeps the pictures' shape
+import*as P from'../png.mjs';const[,,o,c,w,...f]=process.argv,C=+c,W=+w,H=Math.round(W*9/16),R=Math.ceil(f.length/C),p=new Uint8Array(W*C*H*R*4).fill(255);f.forEach((n,i)=>{const r=P.resize(P.read(n),W,H),X=(i%C)*W,Y=Math.floor(i/C)*H;for(let y=0;y<H;y++)p.set(r.p.subarray(y*W*4,(y+1)*W*4),((Y+y)*W*C+X)*4)});P.write(o,{w:W*C,h:H*R,p});

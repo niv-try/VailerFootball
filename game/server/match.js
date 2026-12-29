@@ -36,7 +36,7 @@ export class Match extends Talk{
  fx(team,u){return this.dir(team)===1?u:L-u} fy(team,v){return this.dir(team)===1?v:W-v}
  act(t){return this.T[t].p.filter(p=>!p.off)}
  ev(type,team,p,x={}){const e={m:this.min(),type,team,pid:p?.d.id,name:p?.d.name,score:[...this.score],...x};this.events.push(e);this.newEvents.push(e);return e}
- min(){const base=[0,45,90,105][this.half-1],len=this.half<=2?45:15,m=Math.floor(this.clock/60)+1;return m>len?`${base+len}+${m-len}`:`${base+m}`}
+ min(){if(this.half>4)return this.endMin||'120';const base=[0,45,90,105][this.half-1],len=this.half<=2?45:15,m=Math.floor(this.clock/60)+1;return m>len?`${base+len}+${m-len}`:`${base+m}`}
  anim(p,a){this.anims.push([this.P.indexOf(p),a])}
  home(p,poss){ // יעד בסיסי לפי מבנה הקבוצה
   const t=this.T[p.team],b=this.ball,tac=t.tac,bu=this.ux(p.team,b.x),bv=this.uy(p.team,b.y),s=p.slot,line=tac.line-1,ment=tac.ment-2+2;
@@ -370,7 +370,7 @@ export class Match extends Talk{
   if(this.half===2&&this.o.ko==='pens'||this.half===4)return this.startPens();
   this.phase='half';this.halfT=0;for(const T of this.T)for(const p of T.p)p.leave=null;this.flushSubs();if(!this.o.live)this.nextHalf()}
  nextHalf(){this.med=null;if(this.phase!=='half')return;for(let t=0;t<2;t++){if(!this.T[t].human&&!this.T[t].tkN)this.aiTalk(t)}this.flushSubs();for(const T of this.T){T.tkN=0;T.tkP={};T.tkL=null;T.tkT=null}this.half++;this.clock=0;this.phase='play';for(const p of this.P)p.en=Math.min(100,p.en+5);this.setup('kickoff',this.half%2===1?this.kickTeam:1-this.kickTeam,L/2,W/2,2);for(const p of this.P){if(p.off)continue;const q=this.spTarget(p);p.x=q[0];p.y=q[1];p.vx=p.vy=0}this.ball.x=L/2;this.ball.y=W/2}
- startPens(){for(const T of this.T){T.pend=[];for(const p of T.p)p.leave=null}this.phase='shootout';this.pens=[[],[]];this.pt=3;this.half=5;this.ev('pens',0,null);this.pord=[0,1].map(t=>this.act(t).sort((a,b)=>(a.slot.role==='GK')-(b.slot.role==='GK')||(b.e.fin*.6+b.e.cmp*.5)-(a.e.fin*.6+a.e.cmp*.5)));const mn=Math.min(...this.pord.map(a=>a.length));this.pord=this.pord.map(a=>a.slice(0,mn)); // כולם בועטים לפני שמישהו בועט שוב, והקבוצות משוות מספרים
+ startPens(){for(const T of this.T){T.pend=[];for(const p of T.p)p.leave=null}this.phase='shootout';this.pens=[[],[]];this.pt=3;this.endMin=this.half===2?'90':'120';this.half=5;this.ev('pens',0,null);this.pord=[0,1].map(t=>this.act(t).sort((a,b)=>(a.slot.role==='GK')-(b.slot.role==='GK')||(b.e.fin*.6+b.e.cmp*.5)-(a.e.fin*.6+a.e.cmp*.5)));const mn=Math.min(...this.pord.map(a=>a.length));this.pord=this.pord.map(a=>a.slice(0,mn)); // כולם בועטים לפני שמישהו בועט שוב, והקבוצות משוות מספרים
   this.pk=null}
  stepPens(){const b=this.ball,n=this.pens[0].length+this.pens[1].length,t=n%2,gx=L;
   if(!this.pk){this.pk={k:this.pord[t][Math.floor(n/2)%this.pord[t].length],t:2.4,sh:0}}
