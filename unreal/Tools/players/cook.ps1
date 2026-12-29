@@ -11,6 +11,7 @@ $null=$u.Handle; try{$u.PriorityClass='BelowNormal'}catch{}
 if(-not $u.WaitForExit($Max*1000)){"still running after $Max s, stopping my cook"; taskkill /PID $u.Id /T /F | Out-Null}
 "took $([int]((Get-Date)-$t).TotalSeconds)s exit $($u.ExitCode)"
 Select-String $log -Pattern 'Error:|ERROR|BUILD SUCCESSFUL|BUILD FAILED|Warning/Error Summary' | Select-Object -First 25 | % { $_.Line.Substring(0,[Math]::Min(260,$_.Line.Length)) }
+if($u.ExitCode -eq 0){ & "$proj\Tools\runtime.ps1" "$Out\Windows" }
 if(Test-Path $Out){ "packed: {0:N0} MB" -f ((Get-ChildItem $Out -Recurse -File | Measure-Object Length -Sum).Sum/1MB); Get-ChildItem $Out -Recurse -File | Sort-Object Length -Descending | Select-Object -First 8 | % { "{0,8:N1} MB {1}" -f ($_.Length/1MB),$_.Name } }
 $c="$proj\Saved\Cooked\Windows\VailerMatch\Content\VF"; if(Test-Path $c){ Get-ChildItem $c -Directory | % { "{0,8:N1} MB cooked {1}" -f ((Get-ChildItem $_.FullName -Recurse -File | Measure-Object Length -Sum).Sum/1MB),$_.Name }
  Get-ChildItem "$c\Players" -File -ea 0 | Group-Object { if($_.Name -match '^SKM_Hair'){'hair meshes'}elseif($_.Name -match '^SKM_Head'){'head meshes'}elseif($_.Name -match '^SKM_Body'){'bodies'}elseif($_.Name -match '^T_Head'){'face textures'}elseif($_.Name -match '^T_Hair'){'hair textures'}elseif($_.Name -match '^T_'){'other textures'}else{'materials etc'} } | % { "{0,8:N1} MB {1} ({2} files)" -f (($_.Group|Measure-Object Length -Sum).Sum/1MB),$_.Name,$_.Count } }

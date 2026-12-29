@@ -1,7 +1,8 @@
-﻿# Final package: Saved\Packed\Windows -> VailerTransfer\package\unreal.zip (contents at the root), checked by unpacking and comparing every file, split into parts of at most 380 MB.
+# Final package: Saved\Packed\Windows -> VailerTransfer\package\unreal.zip (contents at the root), checked by unpacking and comparing every file, split into parts of at most 380 MB.
 $ErrorActionPreference='Stop'; $r=(Resolve-Path "$PSScriptRoot\..\..").Path; $src="$r\VailerMatch\Saved\Packed\Windows"; $out="$r\VailerTransfer\package"; $chk="$r\VailerMatch\Saved\package-check"; $zip="$out\unreal.zip"
 Add-Type -A System.IO.Compression,System.IO.Compression.FileSystem; New-Item -ItemType Directory -Force $out | Out-Null
 if(Test-Path $zip){ throw "exists already: $zip" }; if(Test-Path $chk){ throw "exists already: $chk" }
+& "$PSScriptRoot\runtime.ps1" $src
 $all=Get-ChildItem $src -Recurse -File; $files=@($all | ? { $p=$_.FullName.Substring($src.Length+1); $p -notmatch '(^|\\)Saved\\' -and $p -notmatch '\.(pdb|log|dmp|csv)$' -and $_.Name -notmatch '^Manifest' })
 "left out: $(($all.Count)-$files.Count) files, " + ((($all | ? { $files -notcontains $_ }) | Group-Object { $p=$_.FullName.Substring($src.Length+1); if($p -match 'Saved\\'){'Saved folders'}else{$_.Name} } | % { "$($_.Name) $($_.Count)" }) -join ', ')
 $badn=@($files | ? { ($_.FullName.Substring($src.Length+1) -replace '\\','') -match '[^A-Za-z0-9_.\-]' }); if($badn){ throw "names: $($badn.Name -join ', ')" }
