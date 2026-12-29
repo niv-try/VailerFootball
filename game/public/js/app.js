@@ -36,7 +36,7 @@ on.toast=o=>toast(o.x);on.chatlog=o=>{S.chat=o.c;S.dm=o.dm||{};drawChat();dmDraw
 on.state=o=>{if(!room&&!me0)return;const first=!S.st,was=S.st;room=o.code;S.st=o;S.cl=Object.fromEntries(o.clubs.map(c=>[c.id,c]));
  if(!o.started||!o.me.club)return lobby();if(!$('.shell'))shell();top();nav();if(!game&&(first||was.date!==o.date||!was.started||!was.me.club||S.page==='home'||S.page==='transfers'||S.page==='training'&&JSON.stringify(was.tr)!==JSON.stringify(o.tr))&&!$('#modal').firstChild&&!/INPUT|SELECT/.test(document.activeElement?.tagName))page()};
 on.busy=o=>{S.busy=o.on;if(S.st){S.st.busy=o.on;kick()}};
-on.minit=o=>{if(game)game.end(true);close();game=new Game(o,()=>{game=null;page();top()})};for(const k of['f','co','half','pause','rain','speed','hready','lineup','carea','other','live','mend'])on[k]=o=>{if(k==='other')S.other=o.o;if(k==='live')S.live=o.l;game?.[k]?.(o)};on.hold=o=>game?.hold(o.who);
+on.minit=o=>{if(game)game.end(true);close();game=new Game(o,()=>{game=null;page();top()})};for(const k of['f','co','half','pause','speed','hready','lineup','carea','other','live','mend'])on[k]=o=>{if(k==='other')S.other=o.o;if(k==='live')S.live=o.l;game?.[k]?.(o)};on.hold=o=>game?.hold(o.who);
 // ---- לובי
 // הקישור לחברים: על המחשב המארח הכתובת הציבורית מגיעה מהשרת כמה שניות אחרי ההפעלה
 const LOCAL=/^(localhost|127\.0)/.test(location.hostname);

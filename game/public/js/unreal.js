@@ -14,14 +14,16 @@ class Link{
  json(o,...b){this.send(pack(o,...b))}
  // האם Unreal הוא זה שמצייר עכשיו את המגרש
  use(v){return this.on&&this.up&&this.ws?.readyState===1}
- set(on){this.on=on;localStorage.vfEngine=on?'unreal':'web';if(on)this.open()}
+ set(on){this.on=on;localStorage.vfEngine=on?'unreal':'web';if(on){this.open();this.again(this.v)}}
  attach(v){this.v=v;v.uer=null;if(this.on)this.open()}
  detach(v){if(this.v!==v)return;this.v=null;this.drawn=false;this.json({k:'end'});this.look(v,false)}
  look(v,on){if(v.ueOn===on)return;v.ueOn=on;document.body.classList.toggle('ue',on);this.json({k:'show',on});globalThis.vailer?.unreal?.('show',on)}
  // נקרא במקום הציור הרגיל. מחזיר true כשאין צורך לצייר ב-WebGL
  // מסך הטעינה נשאר עד ש-Unreal באמת מצייר, כדי שלא תופיע קודם הגרפיקה הרגילה. אם הוא לא נפתח, ממשיכים בלעדיו
  cover(el){return this.on&&this.has&&!this.err?{el,t:performance.now()}:(el?.remove(),null)}
- draw(v){const w=v.wt;if(w){const n=performance.now(),ok=v.uer&&this.drawn;if(ok)w.ok??=n;if(ok?n-w.ok>1100:!this.on||this.err||n-w.t>25000){w.el.remove();v.wt=null}else if(!this.use(v))return true}
+ // כש-Unreal נעצר באמצע משחק או מופעל שוב: מסך קצר עד שהוא מצייר, במקום קפיצה לגרפיקה הרגילה ובחזרה
+ again(v){if(!v||v.wt||v.room||v.o.test)return;const e=document.createElement('div');e.className='ldm';e.innerHTML='<b>חוזרים למגרש</b><i></i>';v.el.append(e);v.wt=this.cover(e)}
+ draw(v){if(v.ueOn&&!v.wt&&this.on&&!(this.use(v)&&this.drawn))this.again(v);const w=v.wt;if(w){const n=performance.now(),ok=v.uer&&this.drawn;if(ok)w.ok??=n;if(ok?n-w.ok>1100:!this.on||this.err||n-w.t>25000){w.el.remove();v.wt=null}else if(!this.use(v))return true}
   const r=this.paint(v);return r||!!v.wt}
  paint(v){if(!this.use(v)){this.look(v,false);return false}if(!v.uer){this.drawn=false;v.uer=new Scene(v,this)}const r=v.uer;r.frame();if(!this.drawn){this.look(v,false);return false}this.look(v,true);return true}
  // חדר ההלבשה. עד שהוא מוכן ב-Unreal נשארת התמונה שכבר על המסך, ואם זה מתעכב מציירים אותו ב-WebGL. מחזיר true כשאין צורך לצייר
