@@ -35,8 +35,6 @@ jobs:
       - uses: actions/cache@v4
         with: { path: .cache, key: "deps-${{ hashFiles('desktop/deps.json') }}" }
       - name: build
-        env:
-          VF_FAST: ${{ !inputs.publish && '1' || '' }} # דחיסה מהירה כשלא מפרסמים
         run: |
           PREV=
           if gh release view --json tagName >/dev/null 2>&1; then gh release download -p latest.json -O prev.json; PREV=prev.json; fi

@@ -25,9 +25,14 @@ fs.mkdirSync(CACHE, { recursive: true });
 async function dep(name) {
   const d = deps[name], f = path.join(CACHE, d.sha);
   if (!fs.existsSync(f)) {
-    const r = await fetch(d.url);
-    if (!r.ok) throw Error(`${d.url}: ${r.status}`);
-    const b = Buffer.from(await r.arrayBuffer());
+    // קובץ גדול יכול להגיע בחלקים, לפי הסדר (ענף packages)
+    const parts = [];
+    for (const u of [d.url].flat()) {
+      const r = await fetch(u);
+      if (!r.ok) throw Error(`${u}: ${r.status}`);
+      parts.push(Buffer.from(await r.arrayBuffer()));
+    }
+    const b = Buffer.concat(parts);
     if (sha(b) !== d.sha) throw Error(`${name}: sha256 is ${sha(b)}`);
     fs.writeFileSync(f, b);
   }
@@ -81,7 +86,7 @@ fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({ name: 'vailerf
 for (const f of ['loader.cjs', 'pick.cjs', 'runtime.json']) fs.copyFileSync(path.join(HERE, f), path.join(app, f));
 fs.cpSync(game, path.join(app, 'game'), { recursive: true });
 const setup = path.join(DIST, 'VailerFootball-Setup.exe');
-run('makensis', ['-V2', ...(process.env.VF_FAST ? ['-DFAST'] : []), `-DSRC=${full}`, `-DOUT=${setup}`, `-DICON=${ico}`, `-DVERSION=${V}`, path.join(HERE, 'installer.nsi')]);
+run('makensis', ['-V2', `-DSRC=${full}`, `-DOUT=${setup}`, `-DICON=${ico}`, `-DVERSION=${V}`, path.join(HERE, 'installer.nsi')]);
 
 // 3. הגרסה הקלה: node.exe חתום ושום קובץ הפעלה שלנו
 const light = path.join(DIST, 'light', 'VailerFootball'), play = path.join(light, 'play');

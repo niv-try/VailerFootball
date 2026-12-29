@@ -82,7 +82,10 @@ await sleep(2000); await shot('1-start');
 await js('vailer.host()');
 await until('server', async () => (await info()).v === V);
 await rpc(['register', USER], ['create', { name: 'My League' }]);
-await sleep(3000); await shot('2-game');
+await sleep(12000); await shot('2-game');
+// למכונת הבדיקה אין כרטיס מסך, ולכן כאן רק רואים ש־Unreal מופעל, שהוא לא פותח פורט לרשת, ושהמשחק ממשיך גם אם הוא לא עולה
+console.log(fs.readFileSync(path.join(APPDATA, 'vailerfootball', 'unreal.log'), 'utf8'));
+console.log(execFileSync('powershell', ['-NoProfile', '-Command', "$i=(Get-Process VailerMatch* -ErrorAction SilentlyContinue).Id; 'unreal pids: '+$i; Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | ? { $i -contains $_.OwningProcess } | % { 'tcp '+$_.LocalAddress+':'+$_.LocalPort }; Get-NetUDPEndpoint -ErrorAction SilentlyContinue | ? { $i -contains $_.OwningProcess } | % { 'udp '+$_.LocalAddress+':'+$_.LocalPort }"], { encoding: 'utf8' }));
 assert.ok(await until('friend link', async () => (await info()).share, 60).catch(() => 'no tunnel here'));
 await quit();
 const before = fs.readdirSync(SAVES).sort();

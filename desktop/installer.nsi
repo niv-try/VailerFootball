@@ -7,12 +7,8 @@ Icon "${ICON}"
 UninstallIcon "${ICON}"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\VailerFootball"
-!ifdef FAST
+; רוב התוכן כבר דחוס. zlib נבנה ומותקן מהר, והקובץ כמעט באותו גודל
 SetCompressor zlib
-!else
-SetCompressor /SOLID lzma
-SetCompressorDictSize 64
-!endif
 ManifestDPIAware true
 AutoCloseWindow true
 ShowInstDetails nevershow
