@@ -21,7 +21,7 @@ class Link{
  // נקרא במקום הציור הרגיל. מחזיר true כשאין צורך לצייר ב-WebGL
  // מסך הטעינה נשאר עד ש-Unreal באמת מצייר, כדי שלא תופיע קודם הגרפיקה הרגילה. אם הוא לא נפתח, ממשיכים בלעדיו
  cover(el){return this.on&&this.has&&!this.err?{el,t:performance.now()}:(el?.remove(),null)}
- draw(v){const w=v.wt;if(w){const n=performance.now(),ok=v.uer&&this.drawn;if(ok)w.ok??=n;if(ok?n-w.ok>150:!this.on||this.err||n-w.t>25000){w.el.remove();v.wt=null}else if(!this.use(v))return true}
+ draw(v){const w=v.wt;if(w){const n=performance.now(),ok=v.uer&&this.drawn;if(ok)w.ok??=n;if(ok?n-w.ok>1100:!this.on||this.err||n-w.t>25000){w.el.remove();v.wt=null}else if(!this.use(v))return true}
   const r=this.paint(v);return r||!!v.wt}
  paint(v){if(!this.use(v)){this.look(v,false);return false}if(!v.uer){this.drawn=false;v.uer=new Scene(v,this)}const r=v.uer;r.frame();if(!this.drawn){this.look(v,false);return false}this.look(v,true);return true}
  // חדר ההלבשה. עד שהוא מוכן ב-Unreal נשארת התמונה שכבר על המסך, ואם זה מתעכב מציירים אותו ב-WebGL. מחזיר true כשאין צורך לצייר
